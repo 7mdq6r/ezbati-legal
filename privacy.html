@@ -8,132 +8,92 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F6F7F5; --card: #FFFFFF; --ink: #1E241F; --muted: #6B726C;
-    --line: #E3E6E2; --green: #2F6B4F;
+  :root{
+    --green:#2F6B4F; --ink:#17251E; --text:#3A4A42; --muted:#7B8A83;
+    --bg:#F7F6F2; --card:#FFFFFF; --line:#E6E3DB; --copper:#A8703C;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #12160F; --card: #1A1F19; --ink: #EEF1EC;
-      --muted: #9AA398; --line: #2A312A; --green: #6FBF8F;
-    }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,sans-serif; font-weight:500;
+    letter-spacing:normal; line-height:1.75;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 16px 64px; background: var(--bg); color: var(--ink);
-    font-family: Cairo, 'Segoe UI', system-ui, sans-serif; font-weight: 500;
-    line-height: 1.9; -webkit-text-size-adjust: 100%;
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+  header{background:var(--green); color:#fff; padding:34px 16px 28px; text-align:center}
+  header b{display:block; font-weight:700; font-size:26px; line-height:1.3}
+  header span{font-size:14px; opacity:.86}
+  /* أربعةٌ في صفٍّ واحدٍ حتى على أضيق جوال — والالتفافُ يجعلها 3+1 */
+  nav{display:flex; gap:6px; margin:18px 0 22px}
+  nav a{
+    flex:1 1 0; min-width:0; text-align:center; padding:11px 4px; border-radius:12px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none; font-weight:700; font-size:14px; white-space:nowrap;
   }
-  main { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; padding: 40px 0 8px; }
-  .logo { font-size: 2rem; margin: 0 0 8px; }
-  h1 { font-size: 1.5rem; margin: 0 0 6px; color: var(--green); font-weight: 700; }
-  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-  nav { display: flex; gap: 10px; justify-content: center; margin: 18px 0 4px; flex-wrap: wrap; }
-  nav a {
-    color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 700;
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--card);
+  nav a.on{background:var(--green); border-color:var(--green); color:#fff}
+  .doc{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:20px 18px; margin-bottom:16px;
   }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; margin-top: 16px;
-  }
-  h2 { font-size: 1.1rem; margin: 0 0 10px; font-weight: 700; }
-  p { margin: 0 0 10px; }
-  p:last-child, ul:last-child { margin-bottom: 0; }
-  ul { margin: 0 0 10px; padding-inline-start: 20px; }
-  li { margin-bottom: 8px; }
-  li:last-child { margin-bottom: 0; }
-  strong { color: var(--green); }
-  a { color: var(--green); }
-  .en { direction: ltr; text-align: left; font-family: system-ui, sans-serif; line-height: 1.7; }
-  .en h2 { text-align: left; }
-  footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 28px; }
-</style>
+  h1{font-size:22px; font-weight:700; color:var(--ink); margin:0; line-height:1.3}
+  h2{font-size:16px; font-weight:700; color:var(--ink); margin:26px 0 8px; line-height:1.35}
+  .updated{color:var(--muted); font-size:12.5px; margin:4px 0 16px}
+  .intro{margin:0; padding-bottom:4px}
+  ul{margin:0; padding-inline-start:18px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--copper)}
+  a{color:var(--green)}
+  .ltr{display:inline-block; direction:ltr}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; padding-top:8px}
+  .wa{
+    display:block; width:max-content; margin:14px auto 0;
+    padding:9px 18px; border-radius:11px;
+    background:#25D366; color:#fff !important; text-decoration:none; font-weight:700;
+  }</style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="logo">🐪</p>
-    <h1>سياسة الخصوصية — عزبتي</h1>
-    <p class="sub">آخر تحديث: ٢٥ أغسطس ٢٠٢٦</p>
-    <nav>
-      <a href="./">عزبتي</a>
-      <a href="./privacy.html">الخصوصية</a>
-      <a href="./terms.html">الشروط</a>
-      <a href="./support.html">الدعم</a>
-    </nav>
-  </header>
-
-  <section>
-    <h2>ما هو عزبتي</h2>
-    <p>تطبيق قطري لإدارة عزبة الإبل: سجل الإبل وأنسابها وأعمارها، وعلاجاتها، والعمال والسيارات ووثائقهم. يعمل بالكامل بلا إنترنت، ويزامن بياناتك متى شئت لتصل أجهزتك ومن تعطيهم صلاحية.</p>
+<header>
+  <b>عزبتي</b>
+  <span>تطبيق خليجي لإدارة عزبة الإبل — يعمل في البرّ بلا إنترنت.</span>
+</header>
+<div class="wrap">
+  <nav><a href="index.html">عزبتي</a><a href="privacy.html" class="on" aria-current="page">الخصوصية</a><a href="terms.html">الشروط</a><a href="support.html">الدعم</a></nav>
+  
+  <section class="doc">
+    <h1>سياسة الخصوصية</h1>
+    <p class="updated">آخر تحديث · <span class="ltr">29/11/2026</span></p>
+    <p class="intro">هذه الوثيقةُ تقول ماذا نحفظ عنك، ولماذا، وكم، ومن يراه، وكيف تمحوه. وقائمتُنا قصيرة: الدخولُ بحساب Apple، فلا نطلب رقمَ جوالٍ ولا كلمةَ مرور.</p>
+    
+    <h2>1 · المسؤول عن البيانات</h2>
+    <ul><li>صناع لتصميم وبرمجة البرمجيات (سجل تجاري 340056)، دولة قطر — وهو المسؤولُ عن البيانات التي يجمعها التطبيق لنفسه.</li><li>أمّا سجلاتُ عزبتك فأنت المسؤولُ عنها، ونحن نحفظها لك (انظر البند 4).</li></ul>
+    <h2>2 · ما نحفظه عنك</h2>
+    <ul><li>معرّفُ حسابك في Apple، والاسمُ الذي أذِنتَ بمشاركته إن أذِنت.</li><li>اسمُ عزبتك، وما تكتبه فيها: الإبلُ وأنسابُها وصورُها وعلاجاتُها، والعمالُ والسيارات، وورقةُ الوداعة، وما نقلتَه أو استلمتَه.</li><li>إحداثياتُ العزبة — إن ضغطتَ «حدّد موقعي الحالي» وحدَها. ولا نتبع موقعك في الخلفية.</li><li>رمزَ جهازك للإشعارات، ونوعَ نظامه.</li><li>تاريخَ آخر دخولٍ ويومَ النشاط — لنعرف هل التطبيق مستعمَل.</li><li>تقاريرَ الأعطال: نوعَ الخطأ وأوّلَ أسطره ونسخةَ التطبيق.</li><li>عددَ الضغطات على البنرات — بلا اسمٍ ولا معرّفٍ، عدداً مجرّداً.</li></ul>
+    <h2>3 · ما لا نحفظه</h2>
+    <ul><li>رقمَ جوالك، ولا كلمةَ مرورٍ، ولا بطاقةَ دفع.</li><li>بصمتَك ولا وجهَك: قفلُ التطبيق يتحقّق في جهازك ولا يصلنا منه شيء.</li><li>موقعَك إلا باللحظة التي تطلبها أنت.</li><li>ولا نبيع بياناتك، ولا نسلّمها لمعلنٍ، ولا نستعملها في تدريب شيء.</li></ul>
+    <h2>4 · بياناتُ غيرك التي تكتبها أنت</h2>
+    <ul><li>عمّالك: نحفظ الاسمَ وتاريخَ انتهاء التأشيرة وملاحظتك. ولا نحفظ جنسيّةً ولا جوازاً ولا رقمَ إقامةٍ ولا جوالاً — وكانت تُحفظ ومُحيت.</li><li>فلا تكتب أرقامَ إقامةٍ أو جوازٍ في الملاحظات: التطبيقُ لا يحتاجها.</li><li>وأنت المسؤولُ عن إبلاغ عاملك بما تكتبه عنه، ونحن نحفظه لك بأمرك.</li><li>ومن أردتَ محوَ بياناته فامحُها من «العزبة ← العمال»، وتزول من السحابة معها.</li><li>وكذلك من تدعوه إلى عزبتك (اسمُه الذي تكتبه)، ومن أودعتَ عنده ناقةً أو أودع عندك (اسمُه وما اتّفقتما عليه) — تكتبها أنت، ونحفظها لك، وتمحوها متى شئت.</li></ul>
+    <h2>5 · توقيعُ ورقة الوداعة</h2>
+    <ul><li>إن وقّعتَ ورقةَ وداعةٍ من رابطٍ أُرسل إليك، نحفظ: خطَّك المرسوم، ووقتَ التوقيع، وعنوانَ الطلب (IP) ونوعَ المتصفح.</li><li>ونحفظها لغرضٍ واحد: أن تكون الورقةُ حجّةً بين طرفيها، ويُعرف أنّ التوقيعَ جاء من رابطٍ أُرسل لا من جهاز صاحب الناقة.</li><li>وتبقى ما بقيت الورقةُ عند صاحب الناقة. ومن أراد محوَ توقيعه طلبه منه أو منّا، ويُمحى.</li><li>ولا نستعمل التوقيعَ في شيءٍ آخر أبداً.</li></ul>
+    <h2>6 · أين تُحفظ ومن يراها</h2>
+    <ul><li>تُحفظ على خوادم Supabase وGoogle Firebase، وهي خارج دولة قطر. ونختار مزوّدين يلتزمون بحمايةٍ مناسبة.</li><li>ويراها: أعضاءُ عزبتك بحسب صلاحياتهم، ونحن للتشغيل والدعم وحده.</li><li>ولوحةُ إدارتنا تقرأ أعداداً — كم عزبةً وكم رأساً وكم عطلاً — لا محتوى سجلاتك.</li><li>وصورُ التراخيص في مخزنٍ مقفل، لا يفتحه إلا صاحبُها ونحن وقت المراجعة.</li></ul>
+    <h2>7 · كم تبقى</h2>
+    <ul><li>ما دام حسابُك قائماً.</li><li>وتقاريرُ الأعطال وأعدادُ الضغطات تبقى للإحصاء وهي بلا هويّة.</li></ul>
+    <h2>8 · حذفُ حسابك</h2>
+    <ul><li>«ملفي ← حذف حسابي» يمحو حسابَك وعضويّاتك وما تملكه من عزبٍ — من السحابة ومن الجهاز، بلا نسخةٍ تبقى عندنا.</li><li>وإن كانت لعزبتك أعضاءٌ غيرُك فهي تنتقل لأقدمهم، ولا تُمحى: فيها سجلاتُهم وعملُهم. وحسابُك يُمحى على كلِّ حال.</li><li>ويُنصح بأخذ نسخةٍ من «نسخة احتياطية» قبل الحذف — فلا رجعةَ فيه.</li></ul>
+    <h2>9 · حقوقك</h2>
+    <ul><li>لك أن تعرف ما نحفظه عنك، وأن تُصحّحه، وأن تطلب محوَه، وأن تأخذ نسخةً منه، وأن ترفض التسويق.</li><li>والوصولُ والنسخُ والتصحيحُ والمحوُ كلُّها بيدك في التطبيق نفسه: سجلاتُك تُعدَّل وتُحذف، والنسخةُ تُصدَّر، والحسابُ يُمحى.</li><li>وما لم يكن بيدك اطلبه منّا.</li></ul>
+    <h2>10 · الإشعاراتُ والإعلانات</h2>
+    <ul><li>تنبيهاتُ الجرعات والولادات والوثائق تُجدول على جهازك ولا تمرّ بخادمنا.</li><li>والإعلاناتُ والأخبارُ تُرسَل منّا، ولك إطفاؤها وحدَها من «ملفي ← إعلانات وأخبار» — وتبقى تنبيهاتُك تعمل.</li></ul>
+    <h2>11 · الأطفال</h2>
+    <ul><li>التطبيقُ لمن بلغ ثمانيةَ عشر عاماً، ولا نجمع بياناتِ أطفالٍ عن قصد.</li></ul>
+    <h2>12 · تعديلُ هذه السياسة</h2>
+    <ul><li>إن عدّلناها تعديلاً جوهرياً أعلَنّاه في التطبيق قبل العمل به.</li></ul>
   </section>
-
-  <section>
-    <h2>ما الذي نجمعه</h2>
-    <ul>
-      <li><strong>بيانات عزبتك</strong> — أسماء الإبل وأعمارها وأنسابها، والعلاجات والجرعات، والعمال والسيارات ووثائقهم، والصور. أنت من يُدخلها، وهي ملكك.</li>
-      <li><strong>هوية الدخول</strong> — معرّف حساب Apple وحده. لا نطلب بريدك ولا نستخدمه، ومن اختار «أخفِ بريدي» يبقى بريده مخفياً عنّا.</li>
-      <li><strong>موقع العزبة</strong> — إحداثيات تحفظها بنفسك عند الضغط على «تحديد موقعي الحالي». لا نتتبّع موقعك، ولا نقرؤه إلا في تلك اللحظة وبإذنك.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>ما لا نفعله</h2>
-    <p>لا إعلانات، ولا تتبّع، ولا تحليلات سلوكية، ولا ملفات ارتباط. لا نبيع بياناتك ولا نؤجّرها ولا نشاركها مع أي طرف ثالث لغرض تسويقي، ولا نستخدمها لتدريب أي نموذج.</p>
-  </section>
-
-  <section>
-    <h2>أين تُحفظ ومن يراها</h2>
-    <p>على جهازك أولاً — فالتطبيق يعمل كاملاً بلا إنترنت. وتُرفع نسخة إلى خوادم <strong>Supabase</strong> في <strong>المملكة المتحدة</strong> لتصل أجهزتك وأجهزة من أعطيتهم صلاحية.</p>
-    <p>الاتصال مشفّر بالكامل، والوصول محكوم بسياسات على مستوى الصف تفحص هويتك ودورك وملكيتك للسجل قبل كل قراءة أو كتابة.</p>
-    <p>يراها <strong>أنت</strong>، ومن تعطيه كوداً بصلاحيات تحددها أنت وتسحبها متى شئت. لا أحد غيركم — ولا نحن.</p>
-    <p>وإن غيّرنا المزوّد أو المنطقة يوماً، نحدّث هذه الصفحة <strong>قبل</strong> النقل لا بعده.</p>
-  </section>
-
-  <section>
-    <h2>مدة الحفظ</h2>
-    <p>تبقى بياناتك ما دام حسابك قائماً. وحين تحذف حسابك تُمحى فوراً من خوادمنا ومن جهازك — لا نحتفظ بنسخة ولا بأرشيف.</p>
-  </section>
-
-  <section>
-    <h2>حقّك في الحذف والتصدير</h2>
-    <ul>
-      <li><strong>الحذف</strong> — من داخل التطبيق: «ملفي ← حذف حسابي». يمحو حسابك وكل عزبك: الإبل والعلاجات والعمال والسيارات والصور، من السحابة ومن الجهاز.</li>
-      <li><strong>التصدير</strong> — «كشف الإبل» يخرج بياناتك بصيغة PDF أو Excel، و«النسخة الاحتياطية» تخرجها كاملة بالصور إلى ملفاتك.</li>
-      <li><strong>العمل بلا سحابة</strong> — يعمل التطبيق كاملاً على جهازك إن لم تشأ المزامنة.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>الأطفال</h2>
-    <p>عزبتي أداة عمل لأصحاب العزب، وليست موجّهة لمن هم دون ١٣ عاماً، ولا نجمع بياناتهم عن قصد.</p>
-  </section>
-
-  <section>
-    <h2>التغييرات على هذه السياسة</h2>
-    <p>إن تغيّر شيء جوهري في ما نجمعه أو أين يُحفظ، نحدّث هذه الصفحة ونغيّر تاريخ آخر تحديث أعلاها.</p>
-  </section>
-
-  <section>
-    <h2>التواصل</h2>
-    <p>لأي سؤال أو طلب يخصّ بياناتك: <a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a></p>
-  </section>
-
-  <section class="en">
-    <h2>Privacy Policy — Ezbati (English)</h2>
-    <p><strong>What Ezbati is:</strong> a Qatari app for managing a camel ranch — records, lineage, ages, health events, workers, vehicles and their documents. It works fully offline and syncs when you choose.</p>
-    <p><strong>What we collect:</strong> the ranch data you enter (camel records, health events, workers, vehicles, photos), your Apple sign-in identifier, and ranch coordinates you save yourself. We never request or use your email address.</p>
-    <p><strong>What we do not do:</strong> no advertising, no tracking, no behavioural analytics, no cookies. We do not sell, rent or share your data with third parties for marketing, and we do not use it to train any model.</p>
-    <p><strong>Where it is stored and who sees it:</strong> on your device first, and a copy on <strong>Supabase</strong> servers in the <strong>United Kingdom</strong> so your own devices and people you authorise can reach it. All traffic is encrypted, and row-level policies check identity, role and record ownership before every read or write. Only you and the people you grant a code to — with permissions you set and can withdraw — can see it. If we ever change provider or region, this page is updated <em>before</em> the move.</p>
-    <p><strong>Retention:</strong> your data stays while your account exists. Deleting the account erases it immediately from our servers and your device. We keep no copy.</p>
-    <p><strong>Your rights:</strong> delete your account and all its data from inside the app (Profile → Delete my account); export everything as PDF, Excel or a full backup; or use the app entirely offline.</p>
-    <p><strong>Children:</strong> Ezbati is a working tool for ranch owners, not directed at children under 13.</p>
-    <p><strong>Contact:</strong> <a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a></p>
-  </section>
-
-  <footer>عزبتي — تطبيق إدارة عزبة الإبل</footer>
-</main>
+  <footer>
+    صناع لتصميم وبرمجة البرمجيات — سجل تجاري <span class="ltr">340056</span>
+    <br>للتواصل أو لطلب نسخةٍ من بياناتك أو محوِها:
+       <a href="mailto:qtri.app@gmail.com">qtri.app@gmail.com</a>
+    <a class="wa" href="https://wa.me/966575755750" target="_blank" rel="noopener">راسلنا واتساب</a>
+  </footer>
+</div>
 </body>
 </html>

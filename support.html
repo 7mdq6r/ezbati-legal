@@ -8,105 +8,80 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F6F7F5; --card: #FFFFFF; --ink: #1E241F; --muted: #6B726C;
-    --line: #E3E6E2; --green: #2F6B4F;
+  :root{
+    --green:#2F6B4F; --ink:#17251E; --text:#3A4A42; --muted:#7B8A83;
+    --bg:#F7F6F2; --card:#FFFFFF; --line:#E6E3DB; --copper:#A8703C;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #12160F; --card: #1A1F19; --ink: #EEF1EC;
-      --muted: #9AA398; --line: #2A312A; --green: #6FBF8F;
-    }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,sans-serif; font-weight:500;
+    letter-spacing:normal; line-height:1.75;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 16px 64px; background: var(--bg); color: var(--ink);
-    font-family: Cairo, 'Segoe UI', system-ui, sans-serif; font-weight: 500;
-    line-height: 1.9; -webkit-text-size-adjust: 100%;
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+  header{background:var(--green); color:#fff; padding:34px 16px 28px; text-align:center}
+  header b{display:block; font-weight:700; font-size:26px; line-height:1.3}
+  header span{font-size:14px; opacity:.86}
+  /* أربعةٌ في صفٍّ واحدٍ حتى على أضيق جوال — والالتفافُ يجعلها 3+1 */
+  nav{display:flex; gap:6px; margin:18px 0 22px}
+  nav a{
+    flex:1 1 0; min-width:0; text-align:center; padding:11px 4px; border-radius:12px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none; font-weight:700; font-size:14px; white-space:nowrap;
   }
-  main { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; padding: 40px 0 8px; }
-  .logo { font-size: 2rem; margin: 0 0 8px; }
-  h1 { font-size: 1.5rem; margin: 0 0 6px; color: var(--green); font-weight: 700; }
-  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-  nav { display: flex; gap: 10px; justify-content: center; margin: 18px 0 4px; flex-wrap: wrap; }
-  nav a {
-    color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 700;
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--card);
+  nav a.on{background:var(--green); border-color:var(--green); color:#fff}
+  .doc{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:20px 18px; margin-bottom:16px;
   }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; margin-top: 16px;
-  }
-  h2 { font-size: 1.1rem; margin: 0 0 10px; font-weight: 700; }
-  p { margin: 0 0 10px; }
-  p:last-child, ul:last-child { margin-bottom: 0; }
-  ul { margin: 0 0 10px; padding-inline-start: 20px; }
-  li { margin-bottom: 8px; }
-  li:last-child { margin-bottom: 0; }
-  strong { color: var(--green); }
-  a { color: var(--green); }
-  .en { direction: ltr; text-align: left; font-family: system-ui, sans-serif; line-height: 1.7; }
-  .en h2 { text-align: left; }
-  footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 28px; }
-</style>
+  h1{font-size:22px; font-weight:700; color:var(--ink); margin:0; line-height:1.3}
+  h2{font-size:16px; font-weight:700; color:var(--ink); margin:26px 0 8px; line-height:1.35}
+  .updated{color:var(--muted); font-size:12.5px; margin:4px 0 16px}
+  .intro{margin:0; padding-bottom:4px}
+  ul{margin:0; padding-inline-start:18px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--copper)}
+  a{color:var(--green)}
+  .ltr{display:inline-block; direction:ltr}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; padding-top:8px}
+  .wa{
+    display:block; width:max-content; margin:14px auto 0;
+    padding:9px 18px; border-radius:11px;
+    background:#25D366; color:#fff !important; text-decoration:none; font-weight:700;
+  }</style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="logo">🐪</p>
-    <h1>الدعم — عزبتي</h1>
-    <p class="sub">نجيب على كل سؤال يخصّ التطبيق أو بياناتك</p>
-    <nav>
-      <a href="./">عزبتي</a>
-      <a href="./privacy.html">الخصوصية</a>
-      <a href="./terms.html">الشروط</a>
-      <a href="./support.html">الدعم</a>
-    </nav>
-  </header>
-
-  <section>
+<header>
+  <b>عزبتي</b>
+  <span>تطبيق خليجي لإدارة عزبة الإبل — يعمل في البرّ بلا إنترنت.</span>
+</header>
+<div class="wrap">
+  <nav><a href="index.html">عزبتي</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="support.html" class="on" aria-current="page">الدعم</a></nav>
+  
+  <section class="doc">
+    <h1>الدعم</h1>
+    <p class="updated">آخر تحديث · <span class="ltr">29/11/2026</span></p>
+    <p class="intro">نجيب على كل سؤال يخصّ التطبيق أو بياناتك.</p>
+    
     <h2>تواصل معنا</h2>
-    <p>راسلنا على <a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a> وسنردّ في أقرب وقت.</p>
-    <p>واذكر في رسالتك نوع جوالك وإصدار التطبيق (تجدهما أسفل «ملفي») — يختصران علينا نصف الطريق.</p>
+    <ul><li>راسلنا على qtri.app@gmail.com أو في الواتساب، ونردّ بإذن الله في أقرب وقت.</li><li>واذكر في رسالتك نوع جوالك وإصدار التطبيق (تلقاهما أسفل «ملفي») — يختصران نصف الطريق.</li></ul>
+    <h2>كيف أضيف شخصاً لعزبتي؟</h2>
+    <ul><li>«ملفي ← الأشخاص والصلاحيات ← ادعُ برابط». تكتب اسمه وتختار دوره وتحدّد صلاحياته، ويوصلك رابط ترسله له.</li><li>والرابط لشخصٍ واحد: أوّل من يفتحه ينضمّ بحسابه، ومن بعده يُردّ.</li><li>أو اطلب منه رمزه — يلقاه في «ملفي» عنده — وأضفه به.</li></ul>
+    <h2>كيف أسحب صلاحية أعطيتها؟</h2>
+    <ul><li>من نفس الشاشة: افتح الشخص وبدّل صلاحياته، أو احذفه من العزبة فتنقطع عنه فوراً.</li></ul>
+    <h2>كيف يُحسب المسمى العمري؟</h2>
+    <ul><li>بعدد مرّات طلوع سهيل بعد تاريخ الميلاد. والموعد الافتراضي 24 أغسطس، وتغيّره من «ملفي ← موعد طلوع سهيل».</li><li>ومن سجّل السنّ بيده يتقدّم من حيث سجّله عند كل سهيل بعده.</li></ul>
+    <h2>ما الذي يصلني من إشعارات؟</h2>
+    <ul><li>تنبيهاتُ الجرعات والولادات المتوقّعة وانتهاء الوثائق وتبديل الزيت — تُجدول على جهازك.</li><li>وإعلاناتُ التطبيق وأخباره، ولك إطفاؤها وحدها من «ملفي ← إعلانات وأخبار» وتبقى التنبيهات تعمل.</li></ul>
+    <h2>كيف أحذف حسابي أو آخذ نسخة من بياناتي؟</h2>
+    <ul><li>النسخة: «ملفي ← النسخة الاحتياطية» تخرج كل شيء بالصور إلى ملفاتك. و«كشف الإبل» يخرجها PDF أو Excel.</li><li>الحذف: «ملفي ← حذف حسابي» — ولا رجعة فيه، فخذ نسخةً قبله.</li></ul>
   </section>
-
-  <section>
-    <h2>أسئلة متكررة</h2>
-
-    <p><strong>كيف أضيف شخصاً لعزبتي؟</strong><br>
-    «ملفي ← الأشخاص والصلاحيات ← تجهيز كود». اكتب اسمه واختر دوره وحدّد صلاحياته، وأرسل له الكود. يدخل به من شاشة الدخول عبر «الدخول بكود دعوة».</p>
-
-    <p><strong>كيف أسحب صلاحية أعطيتها؟</strong><br>
-    من نفس الشاشة، اضغط «ولّد كوداً» جديداً. الكود القديم يبطل فوراً، ومن كان داخلاً به ينقطع وتُمسح نسخة العزبة من جهازه.</p>
-
-    <p><strong>كيف يُحسب المسمى العمري؟</strong><br>
-    بعدد مرات طلوع سهيل بعد تاريخ الميلاد. الموعد الافتراضي ٢٤ أغسطس، وتغيّره من «ملفي ← موعد طلوع سهيل». والمولود يوم سهيل نفسه يبقى حواراً حتى سهيل السنة الجاية.</p>
-
-    <p><strong>هل يعمل التطبيق بلا إنترنت؟</strong><br>
-    نعم، بالكامل. تضيف وتعدّل وتصوّر عادي، وترتفع تغييراتك تلقائياً أول ما ترجع الشبكة.</p>
-
-    <p><strong>أين نسخي الاحتياطية؟</strong><br>
-    التطبيق يحفظ نسخة كل يوم، وينسخ فوراً إذا نقصت بياناتك فجأة. تجدها في تطبيق «الملفات ← على الآيفون ← عزبتي». وتاخذ نسخة كاملة بالصور من «ملفي ← النسخة الاحتياطية».</p>
-
-    <p><strong>غيّرت جوالي، كيف أرجّع بياناتي؟</strong><br>
-    ادخل بنفس حساب Apple على الجوال الجديد، وتنزل عزبتك تلقائياً.</p>
-
-    <p><strong>كيف أحذف حسابي؟</strong><br>
-    «ملفي ← حذف حسابي». يمحو حسابك وكل عزبك من السحابة ومن الجهاز نهائياً. خذ نسخة احتياطية قبله إن أردت الاحتفاظ ببياناتك.</p>
-  </section>
-
-  <section class="en">
-    <h2>Support — Ezbati</h2>
-    <p>Email <a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a> with your device model and the app version (shown at the bottom of the Profile tab).</p>
-    <p><strong>Sharing:</strong> Profile → People &amp; Permissions → generate a code, set the role and permissions, and send it. Regenerating the code revokes access immediately.</p>
-    <p><strong>Offline:</strong> the app works fully offline and syncs automatically when the network returns.</p>
-    <p><strong>Backups:</strong> daily automatic copies in Files → On My iPhone → عزبتي, plus a full export with photos from Profile → Backup.</p>
-    <p><strong>New device:</strong> sign in with the same Apple account and your ranch downloads automatically.</p>
-    <p><strong>Delete account:</strong> Profile → Delete my account. This erases everything from our servers and your device.</p>
-  </section>
-
-  <footer>عزبتي — تطبيق إدارة عزبة الإبل</footer>
-</main>
+  <footer>
+    صناع لتصميم وبرمجة البرمجيات — سجل تجاري <span class="ltr">340056</span>
+    <br>للتواصل أو لطلب نسخةٍ من بياناتك أو محوِها:
+       <a href="mailto:qtri.app@gmail.com">qtri.app@gmail.com</a>
+    <a class="wa" href="https://wa.me/966575755750" target="_blank" rel="noopener">راسلنا واتساب</a>
+  </footer>
+</div>
 </body>
 </html>

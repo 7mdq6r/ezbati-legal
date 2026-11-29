@@ -8,92 +8,74 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F6F7F5; --card: #FFFFFF; --ink: #1E241F; --muted: #6B726C;
-    --line: #E3E6E2; --green: #2F6B4F;
+  :root{
+    --green:#2F6B4F; --ink:#17251E; --text:#3A4A42; --muted:#7B8A83;
+    --bg:#F7F6F2; --card:#FFFFFF; --line:#E6E3DB; --copper:#A8703C;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #12160F; --card: #1A1F19; --ink: #EEF1EC;
-      --muted: #9AA398; --line: #2A312A; --green: #6FBF8F;
-    }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,sans-serif; font-weight:500;
+    letter-spacing:normal; line-height:1.75;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 16px 64px; background: var(--bg); color: var(--ink);
-    font-family: Cairo, 'Segoe UI', system-ui, sans-serif; font-weight: 500;
-    line-height: 1.9; -webkit-text-size-adjust: 100%;
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+  header{background:var(--green); color:#fff; padding:34px 16px 28px; text-align:center}
+  header b{display:block; font-weight:700; font-size:26px; line-height:1.3}
+  header span{font-size:14px; opacity:.86}
+  /* أربعةٌ في صفٍّ واحدٍ حتى على أضيق جوال — والالتفافُ يجعلها 3+1 */
+  nav{display:flex; gap:6px; margin:18px 0 22px}
+  nav a{
+    flex:1 1 0; min-width:0; text-align:center; padding:11px 4px; border-radius:12px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none; font-weight:700; font-size:14px; white-space:nowrap;
   }
-  main { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; padding: 40px 0 8px; }
-  .logo { font-size: 2rem; margin: 0 0 8px; }
-  h1 { font-size: 1.5rem; margin: 0 0 6px; color: var(--green); font-weight: 700; }
-  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-  nav { display: flex; gap: 10px; justify-content: center; margin: 18px 0 4px; flex-wrap: wrap; }
-  nav a {
-    color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 700;
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--card);
+  nav a.on{background:var(--green); border-color:var(--green); color:#fff}
+  .doc{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:20px 18px; margin-bottom:16px;
   }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; margin-top: 16px;
-  }
-  h2 { font-size: 1.1rem; margin: 0 0 10px; font-weight: 700; }
-  p { margin: 0 0 10px; }
-  p:last-child, ul:last-child { margin-bottom: 0; }
-  ul { margin: 0 0 10px; padding-inline-start: 20px; }
-  li { margin-bottom: 8px; }
-  li:last-child { margin-bottom: 0; }
-  strong { color: var(--green); }
-  a { color: var(--green); }
-  .en { direction: ltr; text-align: left; font-family: system-ui, sans-serif; line-height: 1.7; }
-  .en h2 { text-align: left; }
-  footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 28px; }
-</style>
+  h1{font-size:22px; font-weight:700; color:var(--ink); margin:0; line-height:1.3}
+  h2{font-size:16px; font-weight:700; color:var(--ink); margin:26px 0 8px; line-height:1.35}
+  .updated{color:var(--muted); font-size:12.5px; margin:4px 0 16px}
+  .intro{margin:0; padding-bottom:4px}
+  ul{margin:0; padding-inline-start:18px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--copper)}
+  a{color:var(--green)}
+  .ltr{display:inline-block; direction:ltr}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; padding-top:8px}
+  .wa{
+    display:block; width:max-content; margin:14px auto 0;
+    padding:9px 18px; border-radius:11px;
+    background:#25D366; color:#fff !important; text-decoration:none; font-weight:700;
+  }</style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="logo">🐪</p>
-    <h1>عزبتي</h1>
-    <p class="sub">تطبيق قطري لإدارة عزبة الإبل</p>
-    <nav>
-      <a href="./">عزبتي</a>
-      <a href="./privacy.html">الخصوصية</a>
-      <a href="./terms.html">الشروط</a>
-      <a href="./support.html">الدعم</a>
-    </nav>
-  </header>
-
-  <section>
-    <h2>ما يفعله</h2>
+<header>
+  <b>عزبتي</b>
+  <span>تطبيق خليجي لإدارة عزبة الإبل — يعمل في البرّ بلا إنترنت.</span>
+</header>
+<div class="wrap">
+  <nav><a href="index.html" class="on" aria-current="page">عزبتي</a><a href="privacy.html">الخصوصية</a><a href="terms.html">الشروط</a><a href="support.html">الدعم</a></nav>
+  
+  <section class="doc">
+    <h1>ما يفعله عزبتي</h1>
+    <ul><li>سجل الإبل — الاسم والوضع والفئة والنسب، والمسمى العمري يُحسب من طلوع سهيل تلقائياً.</li><li>الحالة الصحية — العلاجات والجرعات، وتنبيه قبل موعد كل جرعة.</li><li>شجرة النسب — ثلاثة أجيال والأبناء، مربوطة بالأرقام لا بالأسماء.</li><li>الإضراب والولادة — الولادة المتوقّعة تُحسب، وبطاقة الحوار تُنشأ بأمّها وأبيها.</li><li>نقل الملكية — الحلال ينتقل بسجله وصوره وعلاجاته، ونسبه مختوم باسم بائعه وتاريخه.</li><li>ورقة الوداعة — طرفان وشروطٌ بكلامك وتوقيعان، ولمن ليس عنده التطبيق رابطٌ يوقّع منه.</li><li>العمال والسيارات — التأشيرة والاستمارة وتبديل الزيت، بتنبيه قبل كل موعد.</li><li>دليل الصيدليات البيطرية وسيارات التحميل.</li><li>كشوف وتقارير — PDF أو Excel أو طباعة مباشرة.</li><li>يعمل بلا إنترنت، ويزامن أوّل ما ترجع الشبكة.</li><li>مشاركة بصلاحيات — تدعو راعيك أو شريكك برابط، وتحدّد ما يراه وما يغيّره.</li></ul>
+  </section>
+  <section class="doc">
+    <h1>الوثائق</h1>
     <ul>
-      <li><strong>سجل الإبل</strong> — الاسم والوضع والفئة والنسب، والمسمى العمري يُحسب من طلوع سهيل تلقائياً.</li>
-      <li><strong>الحالة الصحية</strong> — العلاجات والجرعات، وتنبيه قبل موعد كل جرعة.</li>
-      <li><strong>العمال والسيارات</strong> — التأشيرات والجوازات والاستمارات وتبديل الزيت، بتنبيه قبل انتهاء كل وثيقة.</li>
-      <li><strong>شجرة النسب</strong> — ثلاثة أجيال، مربوطة بالأرقام لا بالأسماء.</li>
-      <li><strong>كشوف وتقارير</strong> — PDF كامل أو جداول Excel أو طباعة مباشرة.</li>
-      <li><strong>يعمل بلا إنترنت</strong> — في البر بلا تغطية، ويزامن أول ما ترجع الشبكة.</li>
-      <li><strong>مشاركة بصلاحيات</strong> — تعطي راعيك أو أخاك كوداً بصلاحيات تحددها وتسحبها متى شئت.</li>
+      <li><a href="privacy.html">سياسة الخصوصية</a></li>
+      <li><a href="terms.html">شروط الاستخدام</a></li>
+      <li><a href="support.html">الدعم والأسئلة المتكررة</a></li>
     </ul>
   </section>
-
-  <section>
-    <h2>روابط</h2>
-    <ul>
-      <li><a href="./privacy.html">سياسة الخصوصية</a></li>
-      <li><a href="./terms.html">شروط الاستخدام</a></li>
-      <li><a href="./support.html">الدعم والأسئلة المتكررة</a></li>
-    </ul>
-  </section>
-
-  <section class="en">
-    <h2>Ezbati</h2>
-    <p>A Qatari app for managing a camel ranch: records and lineage, age names computed from the rising of Suhail, health events and dose reminders, workers and vehicles with document expiry alerts, reports in PDF and Excel, and full offline operation with sync.</p>
-    <p><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></p>
-  </section>
-
-  <footer>عزبتي — تطبيق إدارة عزبة الإبل</footer>
-</main>
+  <footer>
+    صناع لتصميم وبرمجة البرمجيات — سجل تجاري <span class="ltr">340056</span>
+    <br>للتواصل أو لطلب نسخةٍ من بياناتك أو محوِها:
+       <a href="mailto:qtri.app@gmail.com">qtri.app@gmail.com</a>
+    <a class="wa" href="https://wa.me/966575755750" target="_blank" rel="noopener">راسلنا واتساب</a>
+  </footer>
+</div>
 </body>
 </html>

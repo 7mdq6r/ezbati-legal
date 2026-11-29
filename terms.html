@@ -8,118 +8,94 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #F6F7F5; --card: #FFFFFF; --ink: #1E241F; --muted: #6B726C;
-    --line: #E3E6E2; --green: #2F6B4F;
+  :root{
+    --green:#2F6B4F; --ink:#17251E; --text:#3A4A42; --muted:#7B8A83;
+    --bg:#F7F6F2; --card:#FFFFFF; --line:#E6E3DB; --copper:#A8703C;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #12160F; --card: #1A1F19; --ink: #EEF1EC;
-      --muted: #9AA398; --line: #2A312A; --green: #6FBF8F;
-    }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Cairo",system-ui,sans-serif; font-weight:500;
+    letter-spacing:normal; line-height:1.75;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 0 16px 64px; background: var(--bg); color: var(--ink);
-    font-family: Cairo, 'Segoe UI', system-ui, sans-serif; font-weight: 500;
-    line-height: 1.9; -webkit-text-size-adjust: 100%;
+  .wrap{max-width:720px; margin:0 auto; padding:0 16px 64px}
+  header{background:var(--green); color:#fff; padding:34px 16px 28px; text-align:center}
+  header b{display:block; font-weight:700; font-size:26px; line-height:1.3}
+  header span{font-size:14px; opacity:.86}
+  /* أربعةٌ في صفٍّ واحدٍ حتى على أضيق جوال — والالتفافُ يجعلها 3+1 */
+  nav{display:flex; gap:6px; margin:18px 0 22px}
+  nav a{
+    flex:1 1 0; min-width:0; text-align:center; padding:11px 4px; border-radius:12px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--ink); text-decoration:none; font-weight:700; font-size:14px; white-space:nowrap;
   }
-  main { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; padding: 40px 0 8px; }
-  .logo { font-size: 2rem; margin: 0 0 8px; }
-  h1 { font-size: 1.5rem; margin: 0 0 6px; color: var(--green); font-weight: 700; }
-  .sub { color: var(--muted); font-size: .9rem; margin: 0; }
-  nav { display: flex; gap: 10px; justify-content: center; margin: 18px 0 4px; flex-wrap: wrap; }
-  nav a {
-    color: var(--green); text-decoration: none; font-size: .9rem; font-weight: 700;
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; background: var(--card);
+  nav a.on{background:var(--green); border-color:var(--green); color:#fff}
+  .doc{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:20px 18px; margin-bottom:16px;
   }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; margin-top: 16px;
-  }
-  h2 { font-size: 1.1rem; margin: 0 0 10px; font-weight: 700; }
-  p { margin: 0 0 10px; }
-  p:last-child, ul:last-child { margin-bottom: 0; }
-  ul { margin: 0 0 10px; padding-inline-start: 20px; }
-  li { margin-bottom: 8px; }
-  li:last-child { margin-bottom: 0; }
-  strong { color: var(--green); }
-  a { color: var(--green); }
-  .en { direction: ltr; text-align: left; font-family: system-ui, sans-serif; line-height: 1.7; }
-  .en h2 { text-align: left; }
-  footer { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 28px; }
-</style>
+  h1{font-size:22px; font-weight:700; color:var(--ink); margin:0; line-height:1.3}
+  h2{font-size:16px; font-weight:700; color:var(--ink); margin:26px 0 8px; line-height:1.35}
+  .updated{color:var(--muted); font-size:12.5px; margin:4px 0 16px}
+  .intro{margin:0; padding-bottom:4px}
+  ul{margin:0; padding-inline-start:18px}
+  li{margin-bottom:7px}
+  li::marker{color:var(--copper)}
+  a{color:var(--green)}
+  .ltr{display:inline-block; direction:ltr}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; padding-top:8px}
+  .wa{
+    display:block; width:max-content; margin:14px auto 0;
+    padding:9px 18px; border-radius:11px;
+    background:#25D366; color:#fff !important; text-decoration:none; font-weight:700;
+  }</style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="logo">🐪</p>
-    <h1>شروط الاستخدام — عزبتي</h1>
-    <p class="sub">آخر تحديث: ٢٥ أغسطس ٢٠٢٦</p>
-    <nav>
-      <a href="./">عزبتي</a>
-      <a href="./privacy.html">الخصوصية</a>
-      <a href="./terms.html">الشروط</a>
-      <a href="./support.html">الدعم</a>
-    </nav>
-  </header>
-
-  <section>
-    <h2>الخدمة</h2>
-    <p>عزبتي تطبيق لإدارة عزبة الإبل، تستخدمه مجاناً. نطوّره باستمرار، وقد نضيف مزايا أو نغيّر أخرى، ونخبرك بما يمسّ بياناتك.</p>
+<header>
+  <b>عزبتي</b>
+  <span>تطبيق خليجي لإدارة عزبة الإبل — يعمل في البرّ بلا إنترنت.</span>
+</header>
+<div class="wrap">
+  <nav><a href="index.html">عزبتي</a><a href="privacy.html">الخصوصية</a><a href="terms.html" class="on" aria-current="page">الشروط</a><a href="support.html">الدعم</a></nav>
+  
+  <section class="doc">
+    <h1>شروط الاستخدام</h1>
+    <p class="updated">آخر تحديث · <span class="ltr">29/11/2026</span></p>
+    <p class="intro">هذه شروطُ استخدام تطبيق «عزبتي». باستخدامك التطبيق تكون موافقاً عليها. اقرأها مرّةً — فيها ما يخصّك إذا اختلفتَ مع أحدٍ في بيعةٍ أو وداعةٍ أو تعامُل.</p>
+    
+    <h2>1 · من يقف خلف التطبيق</h2>
+    <ul><li>مُشغّلُ التطبيق: صناع لتصميم وبرمجة البرمجيات (سجل تجاري 340056)، دولة قطر.</li><li>ونُشير إليه في هذه الوثيقة بـ«نحن»، وإليك بـ«أنت».</li></ul>
+    <h2>2 · ما هو «عزبتي»</h2>
+    <ul><li>دفترٌ لإدارة العزبة: سجلُّ الإبل وأنسابها وعلاجاتها، والعمالُ والسيارات، وورقةُ الوداعة، ونقلُ الملكية بين المستخدمين، ودليلُ صيدلياتٍ بيطريةٍ وناقلين.</li><li>وهو أداةُ تسجيلٍ لا جهةَ توثيقٍ ولا سوقاً ولا وسيطاً.</li></ul>
+    <h2>3 · حسابك وعزبتك</h2>
+    <ul><li>الدخولُ بحساب Apple وحده. ولا نطلب رقمَ جوالٍ ولا كلمةَ مرور.</li><li>أنت مسؤولٌ عن جهازك، وعمّن تضيفه في عزبتك، وعن الصلاحيات التي تعطيه. ومن أعطيتَه صلاحيةً يفعل ما تسمح به الصلاحية.</li><li>ومن دخل برابط دعوةٍ أو رمزٍ يرى من عزبتك ما يسمح به دورُه، لا أكثر.</li></ul>
+    <h2>4 · نحن لسنا طرفاً في اتفاقاتكم</h2>
+    <ul><li>كلُّ اتفاقٍ بينك وبين غيرك — بيعٌ، وداعةٌ، نقلُ ملكيةٍ، تعامُلٌ مع صيدليةٍ أو ناقل — هو بينكما وحدَكما.</li><li>لا نضمنه، ولا نتوسّط فيه، ولا نحفظ مالاً، ولا نحصّل ثمناً، ولا نُقدّم مشورةً قانونيةً ولا بيطرية.</li><li>وإن اختلفتما فالخلافُ بينكما، ولا نكون خصماً ولا حكماً فيه.</li></ul>
+    <h2>5 · ورقةُ الوداعة ونقلُ الملكية</h2>
+    <ul><li>التطبيقُ يحفظ ما كتبتماه ويعرضه عليكما كما كُتب. لا يصدّقه، ولا يشهد على صحّة توقيعٍ، ولا يتحقّق من هويّة من وقّع.</li><li>والشروطُ في ورقة الوداعة تكتبها أنت بكلامك — لا نقترحها ولا نُراجعها.</li><li>وهذه الورقةُ سجلٌّ بينكما، وليست عقداً موثّقاً ولا بديلاً عن مستندٍ رسميّ. إن أردتَ أثراً قانونياً كاملاً فراجع مختصّاً.</li><li>ونقلُ الملكية في التطبيق ينقل السجلَّ لا الملكَ: الملكُ يقع باتفاقكما وتسليمكما، والتطبيق يُدوّنه.</li><li>وختمُ النسب خبرٌ عمّا كان في سجل البائع يوم النقل — لا شهادةَ نسبٍ منّا.</li></ul>
+    <h2>6 · الدليل: الصيدليات والناقلون</h2>
+    <ul><li>الدليلُ يعرض ما قدّمه أصحابُه.</li><li>ونطلب من الصيدلية صورةَ ترخيصها ونراها عند التسجيل، ونَشيل من كتب تاريخَ انتهاءٍ مضى. ولا نتحقّق من سريان الترخيص بعد ذلك ولا من صحّة الورقة أمام الجهات.</li><li>فالتعامُلُ معهم على مسؤوليتك: تأكّد من الترخيص والسعر والموعد قبل أن تدفع.</li><li>ولا نضمن دواءً ولا نقلاً ولا خدمةً، ولا نتحمّل ما يقع فيها.</li></ul>
+    <h2>7 · الإعلانات</h2>
+    <ul><li>في التطبيق مساحاتٌ إعلانيةٌ مدفوعة، وتُعلَّم بكلمة «إعلان».</li><li>ومسؤوليةُ ما في الإعلان — صحّةً وملكيّةَ صورٍ وعلاماتٍ وما يوجبه نظامُ الإعلان — على المعلن وحده.</li><li>ولنا أن نردَّ أيَّ إعلانٍ أو نسحبه بلا بيان سبب.</li><li>ومن لا يريد الإعلاناتَ يُطفئ «إعلانات وأخبار» من «ملفي»، وتبقى تنبيهاتُه تعمل.</li></ul>
+    <h2>8 · ما تكتبه ملكُك</h2>
+    <ul><li>سجلاتُك وصورُك ملكُك، لا نملكها ولا نبيعها ولا نستعملها في إعلان.</li><li>وتمنحنا إذناً محدوداً بحفظها وعرضها لأعضاء عزبتك، ونقل بطاقة الناقة وصورِها إلى المشتري إذا نقلتَ ملكيّتها — لهذا الغرض لا غيره.</li></ul>
+    <h2>9 · التنبيهات لا تُعتمد وحدَها</h2>
+    <ul><li>تنبيهاتُ الجرعات والولادات والوثائق تُجدول على جهازك، وقد تتأخّر أو لا تصل: إذنٌ مُطفأ، جهازٌ مقفل، تحديثُ نظام، أو حدُّ النظام للإشعارات.</li><li>فلا تعتمد عليها وحدها في أمرِ صحّة حلالك.</li><li>وخُذ نسخةً من بياناتك من «ملفي ← نسخة احتياطية» بين وقتٍ ووقت.</li></ul>
+    <h2>10 · التطبيقُ كما هو</h2>
+    <ul><li>نعمل على أن يشتغل صحيحاً، ولا نضمن أن يكون بلا خطأٍ ولا أن يعمل بلا انقطاع.</li><li>ولا نُسأل عن خسارةٍ غيرِ مباشرة، ولا عن فقدِ بياناتٍ أو ربحٍ أو فرصة، ولا عن قرارٍ اتّخذتَه بناءً على ما في التطبيق.</li><li>وأقصى ما نُسأل عنه بأيّ حالٍ لا يزيد على ما دفعتَه لنا في آخر اثني عشر شهراً — ومن لم يدفع شيئاً فلا شيء.</li><li>وما لا يُجيز القانونُ استثناءه يبقى على حاله، ولا يُقرأ هذا البند خلافاً له.</li></ul>
+    <h2>11 · الاستخدامُ المقبول</h2>
+    <ul><li>لا تستعمل التطبيق في محرَّمٍ قانوناً، ولا تحاول الوصولَ إلى بيانات غيرك، ولا تنشر ما ليس لك.</li><li>ولنا إيقافُ حسابٍ يُخالف هذا، بعد إنذارٍ إن أمكن.</li></ul>
+    <h2>12 · التعديلُ والإيقاف</h2>
+    <ul><li>قد نُعدّل هذه الشروطَ أو نُوقف خدمةً منها. والتعديلُ الجوهريُّ يُعلَن في التطبيق قبل العمل به.</li><li>ومن لم يقبل التعديلَ فله حذفُ حسابه من «ملفي».</li></ul>
+    <h2>13 · القانونُ والمحكمة</h2>
+    <ul><li>تُفسَّر هذه الشروطُ وتُطبَّق وَفقَ قوانين دولة قطر.</li><li>وتختصّ محاكمُ دولة قطر بأيّ نزاعٍ ينشأ عنها.</li></ul>
   </section>
-
-  <section>
-    <h2>حسابك</h2>
-    <p>تدخل بحساب Apple، وأنت مسؤول عن حمايته. ومن أعطيته كوداً يصل بياناتك بالصلاحيات التي حددتها له — فأعطِ الكود من تثق به، واسحبه متى شئت بتغييره.</p>
-  </section>
-
-  <section>
-    <h2>بياناتك ملكك</h2>
-    <p>ما تُدخله في عزبتي ملكك أنت، لا ندّعي فيه حقاً ولا نستخدمه لغير تشغيل الخدمة لك. تصدّره أو تحذفه متى شئت من داخل التطبيق.</p>
-  </section>
-
-  <section>
-    <h2>ما لا يُستخدم فيه</h2>
-    <p>لا تستخدم التطبيق لما يخالف نظام دولة قطر، ولا لرفع محتوى ليس لك حق فيه، ولا لمضايقة أحد أو انتحال صفته. والإعلانات العامة لصاحب التطبيق ومن يعتمده، ونحذف ما يخالف ذلك.</p>
-  </section>
-
-  <section>
-    <h2>حدود المسؤولية</h2>
-    <p>نبذل ما نستطيع ليعمل التطبيق ويحفظ بياناتك: نسخ تلقائية يومية، ونسخة فورية إذا نقصت بياناتك فجأة. لكنه يُقدَّم <strong>كما هو</strong>، ولا نضمن خلوّه من الأخطاء ولا استمرار الخدمة بلا انقطاع.</p>
-    <p><strong>احتفظ بنسخة احتياطية</strong> من «ملفي ← النسخة الاحتياطية» — هي حمايتك الأخيرة، ولا نتحمّل مسؤولية فقد بيانات لم تحتفظ بنسخة منها.</p>
-    <p>وقرارات عزبتك قرارك: التطبيق يعرض ما أدخلته ويحسب المسميات والمواعيد، ولا يغني عن رأي بيطري ولا عن تحققك بنفسك.</p>
-  </section>
-
-  <section>
-    <h2>إنهاء الاستخدام</h2>
-    <p>تحذف حسابك متى شئت من «ملفي ← حذف حسابي»، فيُمحى كل ما يخصّك. ولنا أن نوقف حساباً يخالف هذه الشروط، بعد إخطارك حيث أمكن.</p>
-  </section>
-
-  <section>
-    <h2>القانون</h2>
-    <p>تخضع هذه الشروط لأنظمة دولة قطر.</p>
-  </section>
-
-  <section>
-    <h2>التواصل</h2>
-    <p><a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a></p>
-  </section>
-
-  <section class="en">
-    <h2>Terms of Use — Ezbati (English)</h2>
-    <p><strong>The service:</strong> Ezbati is a free app for managing a camel ranch. We develop it continuously and will tell you about changes that affect your data.</p>
-    <p><strong>Your account:</strong> you sign in with Apple and are responsible for keeping that account secure. Anyone you give a code to reaches your data with the permissions you set; regenerate the code to revoke access.</p>
-    <p><strong>Your data is yours:</strong> we claim no rights over what you enter and use it only to run the service for you. Export or delete it at any time from inside the app.</p>
-    <p><strong>Acceptable use:</strong> do not use the app unlawfully, upload content you have no right to, or harass or impersonate anyone. Public announcements are limited to the app owner and those they authorise.</p>
-    <p><strong>Liability:</strong> the app is provided <strong>as is</strong>. We take daily automatic backups and an immediate one if your data drops suddenly, but we do not warrant it is error-free or uninterrupted. Keep your own backup — we are not liable for data you did not back up. Ranch decisions remain yours; the app is not a substitute for veterinary advice.</p>
-    <p><strong>Termination:</strong> delete your account any time from Profile → Delete my account. We may suspend accounts that breach these terms, with notice where possible.</p>
-    <p><strong>Law:</strong> these terms are governed by the laws of the State of Qatar.</p>
-    <p><strong>Contact:</strong> <a href="mailto:7mdq6r@gmail.com">7mdq6r@gmail.com</a></p>
-  </section>
-
-  <footer>عزبتي — تطبيق إدارة عزبة الإبل</footer>
-</main>
+  <footer>
+    صناع لتصميم وبرمجة البرمجيات — سجل تجاري <span class="ltr">340056</span>
+    <br>للتواصل أو لطلب نسخةٍ من بياناتك أو محوِها:
+       <a href="mailto:qtri.app@gmail.com">qtri.app@gmail.com</a>
+    <a class="wa" href="https://wa.me/966575755750" target="_blank" rel="noopener">راسلنا واتساب</a>
+  </footer>
+</div>
 </body>
 </html>
